@@ -40,6 +40,7 @@
   font-size: var(--fs-display);
   line-height: 1.02;
   letter-spacing: -0.02em;
+  overflow-wrap: break-word;
 }
 
 .headline em {
@@ -147,5 +148,11 @@
 
   .copyright {
     margin-top: 48px;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .headline {
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
   }
 }

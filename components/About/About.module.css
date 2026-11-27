@@ -58,6 +58,7 @@
   letter-spacing: -0.01em;
   max-width: 34ch;
   margin-bottom: 24px;
+  overflow-wrap: break-word;
 }
 
 .titleAccent {

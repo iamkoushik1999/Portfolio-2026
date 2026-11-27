@@ -65,6 +65,7 @@
   letter-spacing: -0.02em;
   margin-bottom: 26px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
 }
 
 .lineClip {
