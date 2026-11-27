@@ -62,6 +62,9 @@
 }
 
 .link {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   flex-shrink: 0;
   font-size: var(--fs-sm);
   font-weight: 600;
@@ -70,12 +73,13 @@
   border-radius: 10px;
   padding: 10px 18px;
   white-space: nowrap;
-  transition: background 0.3s ease, color 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s var(--ease-standard);
 }
 
 .link:hover {
   background: var(--color-accent);
   color: var(--surface-card);
+  transform: translateY(-2px);
 }
 
 @media screen and (max-width: 480px) {

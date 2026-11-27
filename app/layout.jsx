@@ -5,6 +5,7 @@ import "@fontsource/outfit";
 import "./globals.css";
 
 import { AosInit } from "../components/AosInit";
+import { ScrollProgress } from "../components/ScrollProgress/ScrollProgress";
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, SITE_KEYWORDS } from "../lib/site";
 
 export const metadata = {
@@ -74,6 +75,7 @@ export default function RootLayout({ children }) {
         <Script id="theme-init" strategy="beforeInteractive">
           {THEME_INIT_SCRIPT}
         </Script>
+        <ScrollProgress />
         {children}
         <AosInit />
       </body>

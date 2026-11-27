@@ -38,6 +38,7 @@ export const Navbar = () => {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeHash, setActiveHash] = useState('');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -45,6 +46,33 @@ export const Navbar = () => {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    if (pathname !== '/') return;
+
+    const sectionIds = NAV_LINKS.filter((link) => link.href.startsWith('/#')).map(
+      (link) => link.href.slice(2)
+    );
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveHash(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
@@ -89,13 +117,17 @@ export const Navbar = () => {
 
         <ul
           className={`${styles.menuItems} ${menuOpen ? styles.menuOpen : ''}`}>
-          {NAV_LINKS.map(({ label, href }) => (
-            <li key={href}>
-              <Link href={href} onClick={() => setMenuOpen(false)}>
-                {label}
-              </Link>
-            </li>
-          ))}
+          {NAV_LINKS.map(({ label, href }) => {
+            const isActive =
+              pathname === '/' && href.startsWith('/#') && href.slice(1) === activeHash;
+            return (
+              <li key={href} className={isActive ? styles.active : ''}>
+                <Link href={href} onClick={() => setMenuOpen(false)}>
+                  {label}
+                </Link>
+              </li>
+            );
+          })}
           <li className={styles.menuCta}>
             <Link href='/#contact' onClick={() => setMenuOpen(false)}>
               Let&apos;s talk
