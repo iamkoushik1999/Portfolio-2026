@@ -1,21 +1,59 @@
 @import "../../styles/vars.css";
 
 .container {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.visual {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  order: 1;
+  perspective: 1600px;
+}
+
+.reversed .visual {
+  order: 2;
+}
+
+.reversed .body {
+  order: 1;
+}
+
+.bigIndex {
+  position: absolute;
+  top: -42px;
+  left: -8px;
+  z-index: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(4rem, 3rem + 5vw, 8rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--surface-glass-border);
+  pointer-events: none;
+  user-select: none;
+}
+
+.emerge {
+  position: relative;
+  z-index: 1;
+}
+
+.frame {
+  position: relative;
   border-radius: var(--radius-lg);
   background: var(--surface-card);
   border: 1px solid var(--surface-glass-border);
   box-shadow: var(--shadow-elevated);
   overflow: hidden;
-  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(0);
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transition: transform 0.35s var(--ease-standard), border-color 0.35s ease, box-shadow 0.35s ease;
   will-change: transform;
 }
 
-.container:hover {
-  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-6px);
+.frame:hover {
   border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
   box-shadow: var(--shadow-glow);
 }
@@ -34,8 +72,25 @@
   transition: opacity 0.3s ease;
 }
 
-.container:hover .glare {
+.frame:hover .glare {
   opacity: 1;
+}
+
+.frameBar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--surface-glass-strong);
+  border-bottom: 1px solid var(--surface-glass-border);
+}
+
+.frameBar span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--surface-glass-border);
 }
 
 .imageWrap {
@@ -47,38 +102,45 @@
 
 .image {
   object-fit: cover;
+  object-position: top;
   transition: transform 0.5s var(--ease-standard);
 }
 
-.container:hover .image {
-  transform: scale(1.06);
+.frame:hover .image {
+  transform: scale(1.05);
 }
 
 .body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 24px;
+  order: 2;
+}
+
+.kicker {
+  color: var(--color-spot);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
 }
 
 .title {
-  font-size: var(--fs-md);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .description {
-  margin-top: 10px;
+  margin-top: 14px;
   font-size: var(--fs-base);
   color: var(--color-text-muted);
-  line-height: 1.55;
-  flex: 1;
+  line-height: 1.6;
+  max-width: 46ch;
 }
 
 .skills {
-  width: 100%;
-  margin-top: 18px;
+  margin-top: 20px;
   display: flex;
-  flex-direction: row;
   flex-wrap: wrap;
   gap: 8px;
   list-style: none;
@@ -95,25 +157,32 @@
 }
 
 .links {
-  width: 100%;
-  margin-top: 22px;
+  margin-top: 28px;
   display: flex;
   gap: 12px;
+  max-width: 320px;
+}
+
+.linkFlex {
+  flex: 1;
 }
 
 .link,
 .linkOutline {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
   isolation: isolate;
-  flex: 1;
+  width: 100%;
   text-align: center;
   text-decoration: none;
   color: var(--color-text);
   font-size: var(--fs-sm);
   font-weight: 600;
   border-radius: 100px;
-  padding: 10px 18px;
+  padding: 11px 18px;
   transition: transform 0.25s var(--ease-standard), opacity 0.25s ease;
 }
 
@@ -147,4 +216,29 @@
 .linkOutline:hover {
   transform: translateY(-2px);
   opacity: 0.9;
+}
+
+@media screen and (max-width: 830px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .visual,
+  .reversed .visual,
+  .body,
+  .reversed .body {
+    order: initial;
+  }
+
+  .bigIndex {
+    top: -30px;
+    font-size: 3.4rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .links {
+    max-width: 100%;
+  }
 }

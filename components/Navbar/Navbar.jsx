@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 
 import styles from './Navbar.module.css';
 import { ThemeToggle } from '../ThemeToggle/ThemeToggle';
+import { Magnetic } from '../Magnetic/Magnetic';
 
 const NAV_LINKS = [
   {
@@ -129,9 +130,11 @@ export const Navbar = () => {
             );
           })}
           <li className={styles.menuCta}>
-            <Link href='/#contact' onClick={() => setMenuOpen(false)}>
-              Let&apos;s talk
-            </Link>
+            <Magnetic strength={0.3}>
+              <Link href='/#contact' onClick={() => setMenuOpen(false)}>
+                Let&apos;s talk
+              </Link>
+            </Magnetic>
           </li>
         </ul>
       </div>

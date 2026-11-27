@@ -2,10 +2,15 @@ import Script from "next/script";
 
 import "@fontsource/roboto";
 import "@fontsource/outfit";
+import "@fontsource/fraunces/600.css";
+import "@fontsource/fraunces/600-italic.css";
+import "@fontsource/fraunces/700.css";
+import "@fontsource/fraunces/900.css";
 import "./globals.css";
 
 import { AosInit } from "../components/AosInit";
 import { ScrollProgress } from "../components/ScrollProgress/ScrollProgress";
+import { SmoothScroll } from "../components/SmoothScroll/SmoothScroll";
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, SITE_KEYWORDS } from "../lib/site";
 
 export const metadata = {
@@ -76,7 +81,7 @@ export default function RootLayout({ children }) {
           {THEME_INIT_SCRIPT}
         </Script>
         <ScrollProgress />
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
         <AosInit />
       </body>
     </html>

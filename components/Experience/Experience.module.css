@@ -1,6 +1,7 @@
 @import "../../styles/vars.css";
 
 .container {
+  position: relative;
   color: var(--color-text);
   margin-top: var(--space-section);
   margin-left: var(--space-gutter);
@@ -8,6 +9,9 @@
 }
 
 .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--color-accent);
   font-size: var(--fs-sm);
   font-weight: 600;
@@ -16,52 +20,85 @@
   margin-bottom: 8px;
 }
 
+.eyebrowIndex {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-spot);
+  letter-spacing: 0;
+}
+
 .title {
   color: var(--color-text);
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: var(--fs-2xl);
-  font-weight: 700;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.01em;
 }
 
-.content {
+.marqueeWrap {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 44px 0;
   display: flex;
-  flex-direction: row;
-  gap: 48px;
-  margin-top: 40px;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 6%,
+    black 94%,
+    transparent
+  );
+  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
 }
 
-.skills {
-  width: 40%;
+.marqueeRow {
   display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: 28px;
+  gap: 16px;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.marqueeReverse {
+  animation-direction: reverse;
+  animation-duration: 38s;
+}
+
+.marqueeWrap:hover .marqueeRow {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .skill {
+  flex-shrink: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
   gap: 12px;
+  padding: 14px 22px;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-glass-border);
+  border-radius: 100px;
+  transition: border-color 0.3s ease, transform 0.3s var(--ease-standard);
+}
+
+.skill:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-3px);
 }
 
 .skillImageContainer {
-  background: var(--surface-card);
-  border: 1px solid var(--surface-glass-border);
-  border-radius: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 96px;
-  height: 96px;
-  padding: 22px;
-  transition: transform 0.3s var(--ease-standard), border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.skill:hover .skillImageContainer {
-  transform: translateY(-4px) scale(1.04);
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-glow);
+  flex-shrink: 0;
 }
 
 .skill p {
@@ -69,57 +106,76 @@
   font-family: var(--font-roboto);
   font-weight: 500;
   color: var(--color-text-muted);
+  white-space: nowrap;
 }
 
 .history {
-  width: 60%;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  list-style: none;
+  margin-top: 16px;
 }
 
 .historyItem {
   display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 20px;
-  background: var(--surface-card);
-  border: 1px solid var(--surface-glass-border);
-  border-radius: var(--radius-md);
-  padding: 28px;
-  transition: border-color 0.3s ease, transform 0.3s var(--ease-standard);
+  gap: 28px;
+  padding-bottom: 40px;
 }
 
-.historyItem:hover {
-  border-color: var(--surface-glass-border);
-  transform: translateY(-2px);
-}
-
-.historyItem img {
-  width: 48px;
-  height: auto;
+.timelineRail {
+  position: relative;
+  width: 2px;
   flex-shrink: 0;
-  margin-top: 4px;
+  background: var(--surface-glass-border);
+}
+
+.timelineLine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: var(--gradient-accent);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.timelineDot {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: var(--gradient-accent);
+  box-shadow: 0 0 0 5px var(--surface-glass);
+  z-index: 1;
 }
 
 .historyItemDetails {
   font-family: var(--font-roboto);
+  padding-top: 2px;
+}
+
+.historyItemDetails img {
+  margin-bottom: 14px;
 }
 
 .historyItemDetails h3 {
-  font-size: var(--fs-md);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
   font-weight: 600;
 }
 
-.historyItemDetails p {
+.dateRange {
   font-size: var(--fs-sm);
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-accent);
-  margin-top: 2px;
+  margin-top: 4px;
+  letter-spacing: 0.3px;
 }
 
 .historyItemDetails ul {
-  margin-top: 14px;
+  margin-top: 18px;
   list-style-position: outside;
   font-size: var(--fs-base);
   color: var(--color-text-muted);
@@ -127,40 +183,12 @@
   margin-left: 20px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   line-height: 1.5;
 }
 
-@media screen and (max-width: 830px) {
-  .content {
-    flex-direction: column;
-    gap: 40px;
-  }
-
-  .skills {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .history {
-    width: 100%;
-  }
-
-  .historyItem {
-    padding: 22px;
-  }
-}
-
 @media screen and (max-width: 480px) {
-  .skillImageContainer {
-    width: 76px;
-    height: 76px;
-    padding: 18px;
-  }
-
   .historyItem {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+    gap: 18px;
   }
 }
