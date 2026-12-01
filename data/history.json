@@ -5,10 +5,14 @@
     "startDate": "January, 2023",
     "endDate": "Present",
     "experiences": [
-      "3rd Party API data save to own database",
-      "Starting a project from scratch with database design",
+      "Managed a team of 6 developers and led the development of multiple projects",
+      "Starting projects from scratch with database design",
+      "Developed REST APIs using Node.js and Express.js",
+      "Worked with 3rd Party APIs to integrate data into our system",
+      "Implemented database design and optimization using MongoDB",
+      "Implemented caching using Redis to improve performance",
       "AWS EC2 Deploy using GIT",
-      "Contributed in Frontend React Parts"
+      "Contributed in Frontend React Parts of the projects"
     ],
     "imageSrc": "history/company.png"
   }

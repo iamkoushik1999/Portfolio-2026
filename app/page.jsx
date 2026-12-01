@@ -13,6 +13,7 @@ import { Contact } from "../components/Contact/Contact";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "../lib/site";
 import skills from "../data/skills.json";
 import contacts from "../data/contacts.json";
+import education from "../data/education.json";
 
 const buildJsonLd = (photo) => ({
   "@context": "https://schema.org",
@@ -22,6 +23,15 @@ const buildJsonLd = (photo) => ({
   image: `${SITE_URL}${photo ?? "/assets/hero/heroImage.png"}`,
   jobTitle: "Full Stack Developer",
   description: SITE_DESCRIPTION,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Kolkata",
+    addressCountry: "IN",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: education[0].institution,
+  },
   knowsAbout: skills.map((skill) => skill.title),
   sameAs: contacts
     .filter((contact) => contact.link.startsWith("http"))

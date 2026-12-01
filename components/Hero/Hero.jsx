@@ -94,12 +94,16 @@ export const Hero = ({ photo = null }) => {
           </dd>
         </div>
         <div>
-          <dt>Stack</dt>
-          <dd>{skills.map((skill) => skill.title).join(", ")}</dd>
+          <dt>Based in</dt>
+          <dd>Kolkata, India</dd>
         </div>
         <div>
-          <dt>Since</dt>
-          <dd>{current.startDate}</dd>
+          <dt>Open to</dt>
+          <dd>Remote, relocation and full-time roles</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>{skills.map((skill) => skill.title).join(", ")}</dd>
         </div>
       </dl>
     </section>

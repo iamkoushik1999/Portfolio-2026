@@ -6,6 +6,7 @@ import Image from "next/image";
 import styles from "./Experience.module.css";
 import skills from "../../data/skills.json";
 import history from "../../data/history.json";
+import education from "../../data/education.json";
 import { getImageUrl } from "../../lib/utils";
 import { useReveal } from "../../hooks/useReveal";
 
@@ -81,6 +82,25 @@ export const Experience = () => {
                     <li key={experience}>{experience}</li>
                   ))}
                 </ul>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className={styles.block}>
+        <p className={styles.blockLabel} data-reveal>
+          Education
+        </p>
+        <ul className={styles.history}>
+          {education.map((item) => (
+            <li className={styles.role} key={item.institution} data-reveal>
+              <div className={styles.roleMeta}>
+                <p>{item.period}</p>
+              </div>
+              <div className={styles.roleBody}>
+                <h3>{item.degree}</h3>
+                <p className={styles.org}>{item.institution}</p>
               </div>
             </li>
           ))}
