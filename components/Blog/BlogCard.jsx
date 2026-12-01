@@ -29,7 +29,7 @@ export const BlogCard = ({ blog, index = 0 }) => {
           <span aria-hidden='true'>&middot;</span>
           <span>{readTime}</span>
         </p>
-        <h3 className={styles.title}>{title}</h3>
+        <h2 className={styles.title}>{title}</h2>
         <p className={styles.excerpt}>{excerpt}</p>
         <ul className={styles.tags}>
           {tags.map((tag, id) => (

@@ -6,6 +6,8 @@ import "@fontsource/inter-tight/600.css";
 import "./globals.css";
 
 import { AosInit } from "../components/AosInit";
+import { Analytics } from "@vercel/analytics/next";
+
 import { SmoothScroll } from "../components/SmoothScroll/SmoothScroll";
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, SITE_KEYWORDS } from "../lib/site";
 
@@ -76,8 +78,12 @@ export default function RootLayout({ children }) {
         <Script id="theme-init" strategy="beforeInteractive">
           {THEME_INIT_SCRIPT}
         </Script>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         <SmoothScroll>{children}</SmoothScroll>
         <AosInit />
+        <Analytics />
       </body>
     </html>
   );

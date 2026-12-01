@@ -83,6 +83,7 @@ export default async function BlogPostPage({ params }) {
       <div className={homeStyles.App}>
         <Navbar />
 
+        <main id='main'>
         <div className={styles.header}>
           <Link href='/blogs' className={styles.back}>
             &larr; Back to blogs
@@ -121,6 +122,7 @@ export default async function BlogPostPage({ params }) {
         <article className={styles.article} data-aos='fade-up'>
           <BlogContent content={content} />
         </article>
+        </main>
 
         <Contact />
       </div>

@@ -37,9 +37,9 @@ const setup = (gsap, ScrollTrigger, root) => {
   if (words.length && statement) {
     gsap.fromTo(
       words,
-      { opacity: 0.16 },
+      { "--p": 0 },
       {
-        opacity: 1,
+        "--p": 1,
         stagger: 0.12,
         ease: "none",
         scrollTrigger: {

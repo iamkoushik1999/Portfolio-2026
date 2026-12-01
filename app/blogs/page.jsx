@@ -36,6 +36,7 @@ export default function BlogPage() {
     <>
       <div className={homeStyles.App}>
         <Navbar />
+        <main id='main'>
         <div className={styles.header} data-aos='fade-up'>
           <p className={styles.eyebrow}>Writing</p>
           <h1 className={styles.title}>Blogs</h1>
@@ -57,6 +58,7 @@ export default function BlogPage() {
             <p className={styles.empty}>No posts yet — check back soon.</p>
           )}
         </section>
+        </main>
 
         <Contact />
       </div>

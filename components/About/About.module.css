@@ -27,9 +27,12 @@
   overflow-wrap: break-word;
 }
 
+/* --p (0 → 1) is driven by scroll. Without JS or with reduced motion it is
+   unset, the declaration is invalid, and the text simply inherits full ink. */
 .word {
   display: inline-block;
   margin-right: 0.24em;
+  color: color-mix(in srgb, var(--color-text) calc(var(--p) * 100%), var(--color-text-muted));
 }
 
 .grid {

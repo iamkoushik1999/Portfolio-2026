@@ -51,12 +51,14 @@ export default function Home() {
       />
       <div className={styles.App}>
         <Navbar />
-        <Hero photo={photo} />
-        <About />
-        <Projects />
-        <Experience />
-        <Certifications />
-        <Writing />
+        <main id="main">
+          <Hero photo={photo} />
+          <About />
+          <Projects />
+          <Experience />
+          <Certifications />
+          <Writing />
+        </main>
         <Contact />
       </div>
     </>
