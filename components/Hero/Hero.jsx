@@ -58,13 +58,29 @@ export const Hero = ({ photo = null }) => {
             currently sharpening backend systems and API design in production.
           </p>
           <div className={styles.actions}>
-            <a href="mailto:iamkoushik1999@gmail.com" className={styles.primary}>
+            <a
+              href="mailto:iamkoushik1999@gmail.com"
+              className={styles.primary}
+              data-track="email-click"
+              data-track-location="hero"
+            >
               <RollText>Get in touch</RollText>
             </a>
-            <a href="#projects" className={styles.secondary}>
+            <a
+              href="#projects"
+              className={styles.secondary}
+              data-track="view-work-click"
+              data-track-location="hero"
+            >
               <RollText>View work</RollText>
             </a>
-            <a href="/Koushik-Dutta-CV.pdf" download className={styles.secondary}>
+            <a
+              href="/Koushik-Dutta-CV.pdf"
+              download
+              className={styles.secondary}
+              data-track="cv-download"
+              data-track-location="hero"
+            >
               <RollText>Download CV ↓</RollText>
             </a>
           </div>

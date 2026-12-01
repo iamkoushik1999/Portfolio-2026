@@ -9,6 +9,7 @@ import { AosInit } from "../components/AosInit";
 import { Analytics } from "@vercel/analytics/next";
 
 import { SmoothScroll } from "../components/SmoothScroll/SmoothScroll";
+import { ClickTracker } from "../components/ClickTracker/ClickTracker";
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, SITE_KEYWORDS } from "../lib/site";
 
 export const metadata = {
@@ -84,6 +85,7 @@ export default function RootLayout({ children }) {
         <SmoothScroll>{children}</SmoothScroll>
         <AosInit />
         <Analytics />
+        <ClickTracker />
       </body>
     </html>
   );

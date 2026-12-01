@@ -45,7 +45,12 @@ export const Writing = () => {
       <ul className={styles.list}>
         {blogs.map((blog) => (
           <li key={blog.slug} data-reveal>
-            <Link href={`/blogs/${blog.slug}`} className={styles.row}>
+            <Link
+              href={`/blogs/${blog.slug}`}
+              className={styles.row}
+              data-track="blog-post-click"
+              data-track-post={blog.slug}
+            >
               <span className={styles.date}>{formatDate(blog.date)}</span>
               <span className={styles.tag}>{blog.tags[0]}</span>
               <span className={styles.name}>{blog.title}</span>

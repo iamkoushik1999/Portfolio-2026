@@ -119,6 +119,7 @@ export const Navbar = () => {
         <Link
           className={styles.cta}
           href='/#contact'
+          data-track='lets-talk-click'
           onClick={() => setMenuOpen(false)}>
           <RollText>Let&apos;s talk</RollText>
         </Link>

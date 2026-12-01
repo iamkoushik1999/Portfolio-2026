@@ -90,7 +90,12 @@ export const Contact = () => {
           </p>
           {email && (
             <Magnetic strength={0.2}>
-              <a href={email.link} className={styles.button}>
+              <a
+                href={email.link}
+                className={styles.button}
+                data-track="email-click"
+                data-track-location="footer"
+              >
                 <RollText>Get in touch ↗</RollText>
               </a>
             </Magnetic>
@@ -105,6 +110,9 @@ export const Contact = () => {
                 target={contact.link.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
                 download={contact.link.endsWith(".pdf") ? "" : undefined}
+                data-track={contact.link.endsWith(".pdf") ? "cv-download" : "contact-link-click"}
+                data-track-location="footer"
+                data-track-link={contact.title}
               >
                 <RollText>{contact.title}</RollText>
                 <span aria-hidden="true">↗</span>

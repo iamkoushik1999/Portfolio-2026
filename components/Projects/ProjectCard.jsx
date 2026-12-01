@@ -22,6 +22,9 @@ export const ProjectCard = ({
         target="_blank"
         rel="noreferrer"
         aria-label={offline ? `${title} — view source code` : `${title} — open live demo`}
+        data-track={offline ? "project-source-click" : "project-demo-click"}
+        data-track-project={title}
+        data-track-location="panel"
         data-clip
       >
         <span className={styles.parallax} data-parallax>
@@ -50,11 +53,25 @@ export const ProjectCard = ({
           {offline ? (
             <span className={styles.offline}>Demo currently offline</span>
           ) : (
-            <a href={demo} target="_blank" rel="noreferrer">
+            <a
+              href={demo}
+              target="_blank"
+              rel="noreferrer"
+              data-track="project-demo-click"
+              data-track-project={title}
+              data-track-location="link"
+            >
               <RollText>Live demo ↗</RollText>
             </a>
           )}
-          <a href={source} target="_blank" rel="noreferrer">
+          <a
+            href={source}
+            target="_blank"
+            rel="noreferrer"
+            data-track="project-source-click"
+            data-track-project={title}
+            data-track-location="link"
+          >
             <RollText>Source ↗</RollText>
           </a>
         </div>
