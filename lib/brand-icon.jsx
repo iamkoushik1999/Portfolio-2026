@@ -1,11 +1,10 @@
-// Shared visual building block for every generated icon/social-image route
-// (app/icon.jsx, app/apple-icon.jsx, app/icon-192, app/icon-512,
-// app/opengraph-image.jsx). Rendered through next/og's ImageResponse, so
-// only a small subset of CSS (flexbox, gradients, no external assets) is
-// supported.
+// Shared visual building block for the generated icon routes
+// (app/icon.jsx, app/apple-icon.jsx, app/icon-192, app/icon-512). Rendered
+// through next/og's ImageResponse, so only a small subset of CSS (flexbox,
+// no external assets) is supported.
 
-const DARK_BG = "#0b2447"; // matches --color-dark in styles/vars.css
-const ACCENT_GRADIENT = "linear-gradient(135deg, #5ee7ff 0%, #a78bfa 100%)";
+const LILAC = "#dbc3ff"; // matches --tint-lilac in styles/vars.css
+const INK = "#0b0b0b";
 
 export const brandMark = ({ size, withDot = true }) => (
   <div
@@ -15,17 +14,18 @@ export const brandMark = ({ size, withDot = true }) => (
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
-      background: DARK_BG,
+      background: LILAC,
       position: "relative",
     }}
   >
     <span
       style={{
-        fontSize: size * 0.62,
-        fontWeight: 800,
-        color: "#f5f7ff",
+        fontSize: size * 0.66,
+        fontWeight: 700,
+        color: INK,
         fontFamily: "sans-serif",
         lineHeight: 1,
+        letterSpacing: "-0.05em",
       }}
     >
       K
@@ -34,12 +34,12 @@ export const brandMark = ({ size, withDot = true }) => (
       <div
         style={{
           position: "absolute",
-          width: size * 0.16,
-          height: size * 0.16,
+          width: size * 0.13,
+          height: size * 0.13,
           borderRadius: "50%",
-          background: ACCENT_GRADIENT,
-          right: size * 0.2,
-          bottom: size * 0.22,
+          background: INK,
+          right: size * 0.1,
+          bottom: size * 0.24,
           display: "flex",
         }}
       />

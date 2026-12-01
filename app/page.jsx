@@ -14,19 +14,19 @@ import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "../lib/site";
 import skills from "../data/skills.json";
 import contacts from "../data/contacts.json";
 
-const jsonLd = {
+const buildJsonLd = (photo) => ({
   "@context": "https://schema.org",
   "@type": "Person",
   name: SITE_NAME,
   url: SITE_URL,
-  image: `${SITE_URL}/assets/hero/heroImage.png`,
+  image: `${SITE_URL}${photo ?? "/assets/hero/heroImage.png"}`,
   jobTitle: "Full Stack Developer",
   description: SITE_DESCRIPTION,
   knowsAbout: skills.map((skill) => skill.title),
   sameAs: contacts
     .filter((contact) => contact.link.startsWith("http"))
     .map((contact) => contact.link),
-};
+});
 
 // Drop a portrait at public/assets/profile/photo.(jpg|jpeg|png|webp) and the
 // hero picks it up automatically.
@@ -46,7 +46,7 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(buildJsonLd(photo)).replace(/</g, "\\u003c"),
         }}
       />
       <div className={styles.App}>
