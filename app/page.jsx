@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+
 import styles from "./page.module.css";
 import { Navbar } from "../components/Navbar/Navbar";
 import { Hero } from "../components/Hero/Hero";
@@ -5,6 +8,7 @@ import { About } from "../components/About/About";
 import { Experience } from "../components/Experience/Experience";
 import { Certifications } from "../components/Certifications/Certifications";
 import { Projects } from "../components/Projects/Projects";
+import { Writing } from "../components/Writing/Writing";
 import { Contact } from "../components/Contact/Contact";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "../lib/site";
 import skills from "../data/skills.json";
@@ -24,7 +28,19 @@ const jsonLd = {
     .map((contact) => contact.link),
 };
 
+// Drop a portrait at public/assets/profile/photo.(jpg|jpeg|png|webp) and the
+// hero picks it up automatically.
+const findPhoto = () => {
+  const dir = path.join(process.cwd(), "public", "assets", "profile");
+  const file = ["jpg", "jpeg", "png", "webp"]
+    .map((ext) => `photo.${ext}`)
+    .find((name) => fs.existsSync(path.join(dir, name)));
+  return file ? `/assets/profile/${file}` : null;
+};
+
 export default function Home() {
+  const photo = findPhoto();
+
   return (
     <>
       <script
@@ -35,11 +51,12 @@ export default function Home() {
       />
       <div className={styles.App}>
         <Navbar />
-        <Hero />
+        <Hero photo={photo} />
         <About />
+        <Projects />
         <Experience />
         <Certifications />
-        <Projects />
+        <Writing />
         <Contact />
       </div>
     </>

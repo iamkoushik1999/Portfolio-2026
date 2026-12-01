@@ -1,51 +1,82 @@
-@import '../../styles/vars.css';
+@import "../../styles/vars.css";
 
 .container {
-  margin-top: var(--space-section);
-  color: var(--color-text);
-  margin-left: var(--space-gutter);
-  margin-right: var(--space-gutter);
+  padding: var(--space-section) var(--space-gutter) 0;
 }
 
-.eyebrow {
+.label {
   display: flex;
-  align-items: center;
   gap: 10px;
-  color: var(--color-accent);
   font-size: var(--fs-sm);
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-bottom: clamp(16px, 2vw, 28px);
 }
 
-.eyebrowIndex {
-  font-family: var(--font-display);
-  font-weight: 700;
-  color: var(--color-spot);
-  letter-spacing: 0;
+.label span {
+  color: var(--color-text);
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
 }
 
 .title {
-  font-family: var(--font-display);
-  font-size: var(--fs-2xl);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: var(--fs-title);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
   overflow-wrap: break-word;
 }
 
-.projects {
-  margin-top: clamp(56px, 8vw, 96px);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(64px, 9vw, 128px);
-  width: 100%;
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.line {
+  display: block;
+}
+
+.count {
+  font-size: var(--fs-md);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  padding-bottom: 0.6em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(20px, 3vw, 56px);
+  row-gap: clamp(56px, 7vw, 120px);
+  margin-top: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.grid > :nth-child(even) {
+  margin-top: clamp(0px, 12vw, 220px);
 }
 
 .hostingNote {
-  margin-top: clamp(48px, 7vw, 88px);
-  text-align: center;
+  margin-top: clamp(56px, 7vw, 112px);
   font-size: var(--fs-sm);
   color: var(--color-text-muted);
   line-height: 1.5;
+  max-width: 48ch;
+}
+
+@media screen and (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid > :nth-child(even) {
+    margin-top: 0;
+  }
 }

@@ -2,41 +2,75 @@
   {
     "title": "QR Menu",
     "imageSrc": "projects/qr-menu.png",
-    "description": "This is a QR menu app for restaurants",
-    "skills": ["React", "Node", "Express", "Mongodb", "Render", "Netlify"],
+    "description": "QR-code menus for restaurants. Owners sign up, manage categories and menu items, and share a public menu link behind their QR code. JWT access and refresh tokens, rate-limited auth routes and Cloudinary image uploads.",
+    "skills": [
+      "React",
+      "Node",
+      "Express",
+      "MongoDB",
+      "Render",
+      "Netlify"
+    ],
     "demo": "https://instant-qr-menu.netlify.app/",
     "source": "https://github.com/iamkoushik1999/QR-Menu-Backend"
   },
   {
     "title": "Voting App",
     "imageSrc": "projects/voting-app.png",
-    "description": "This is a project that I tried for the 1st time while I was learning MERN Stack",
-    "skills": ["React", "Node", "Express", "Mongodb"],
+    "description": "An online voting platform: an admin registers voters and candidates, and each voter logs in with an issued Voter ID to cast one ballot and watch live results. One Express and React service, with JWT in httpOnly cookies.",
+    "skills": [
+      "React",
+      "Node",
+      "Express",
+      "MongoDB"
+    ],
     "demo": "https://voting-app-ef1i.onrender.com",
     "source": "https://github.com/iamkoushik1999/Voting-App"
   },
   {
     "title": "Authenticator App",
     "imageSrc": "projects/authenticator-app.png",
-    "description": "Authentication and Authorization project with Authenticator App",
-    "skills": ["React", "Node", "Express", "Mongodb", "Render", "Netlify"],
+    "description": "A demo authentication system with email sign-up, OTP verification, TOTP two-factor (Google Authenticator, Authy), per-user login history and an admin panel. Built as a demo, so OTPs are returned in the response instead of emailed.",
+    "skills": [
+      "React",
+      "Node",
+      "Express",
+      "MongoDB",
+      "Render",
+      "Netlify"
+    ],
     "demo": "https://authenticator-app-frontend.netlify.app",
     "source": "https://github.com/iamkoushik1999/Authenticator-App-Backend"
   },
   {
     "title": "Result Analysis System",
     "imageSrc": "projects/result-sys.png",
-    "description": "A result analysis system for teachers to analyze the results of students",
-    "skills": ["React", "Node", "Express", "Mongodb", "Render", "PDFKit"],
+    "description": "Multi-school result management for principals, admins and teachers. Marks entry feeds automatic percentages, grades and class ranks (ties handled), with PDF result cards and CSV export. Role-based access and per-school data isolation.",
+    "skills": [
+      "React",
+      "Node",
+      "Express",
+      "MongoDB",
+      "Render",
+      "PDFKit"
+    ],
     "demo": "https://school-result-system.onrender.com",
     "source": "https://github.com/iamkoushik1999/School-Result-System"
   },
   {
     "title": "MERN Blog",
     "imageSrc": "projects/project.png",
-    "description": "Blogging website with Admin and User functionality",
-    "skills": ["React", "Node", "Express", "Mongodb", "Google OAuth", "Render"],
+    "description": "A blogging platform with admin and user roles and a dashboard. Google sign-in through Firebase OAuth, Redux Toolkit for state and a Tailwind interface on a Node, Express and MongoDB API.",
+    "skills": [
+      "React",
+      "Node",
+      "Express",
+      "MongoDB",
+      "Google OAuth",
+      "Render"
+    ],
     "demo": "https://iamkoushik1999-mern-blog.onrender.com",
-    "source": "https://github.com/iamkoushik1999/MERN-Blog"
+    "source": "https://github.com/iamkoushik1999/MERN-Blog",
+    "demoStatus": "offline"
   }
 ]

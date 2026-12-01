@@ -1,146 +1,107 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 
 import styles from "./Hero.module.css";
+import projects from "../../data/projects.json";
+import skills from "../../data/skills.json";
+import history from "../../data/history.json";
 import { getImageUrl } from "../../lib/utils";
-import { getGsap, prefersReducedMotion } from "../../lib/gsap";
+import { useReveal } from "../../hooks/useReveal";
+import { RollText } from "../RollText/RollText";
 
-export const Hero = () => {
+const TITLE_LINES = ["Dependable web", "products, built", "end to end."];
+const current = history[0];
+const featured = projects[0];
+
+export const Hero = ({ photo = null }) => {
   const rootRef = useRef(null);
-  const sceneRef = useRef(null);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-
-    const { gsap, ScrollTrigger } = getGsap();
-    const ctx = gsap.context(() => {
-      if (prefersReducedMotion()) {
-        gsap.set("[data-reveal]", { opacity: 1, y: 0, x: 0 });
-        gsap.set(sceneRef.current, { opacity: 1, rotateY: 0, z: 0, scale: 1 });
-        return;
-      }
-
-      const startScrollParallax = () => {
-        if (!sceneRef.current) return;
-        gsap.to(sceneRef.current, {
-          rotateY: 10,
-          rotateX: -4,
-          z: -60,
-          ease: "none",
-          scrollTrigger: {
-            trigger: root,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      };
-
-      const tl = gsap.timeline({
-        defaults: { ease: "power3.out" },
-        onComplete: startScrollParallax,
-      });
-      tl.from("[data-reveal='badge']", { opacity: 0, y: 14, duration: 0.6 })
-        .from(
-          "[data-reveal='line']",
-          { opacity: 0, y: "100%", duration: 0.85, stagger: 0.08 },
-          "-=0.25"
-        )
-        .from("[data-reveal='desc']", { opacity: 0, y: 16, duration: 0.6 }, "-=0.35")
-        .from(
-          "[data-reveal='actions'] > *",
-          { opacity: 0, y: 16, duration: 0.5, stagger: 0.1 },
-          "-=0.4"
-        )
-        .from(
-          sceneRef.current,
-          {
-            opacity: 0,
-            rotateY: -26,
-            z: -160,
-            scale: 0.88,
-            duration: 1.1,
-            ease: "power4.out",
-            clearProps: "transform,opacity",
-          },
-          "-=1"
-        );
-    }, root);
-
-    return () => ctx.revert();
-  }, []);
+  useReveal(rootRef);
 
   return (
     <section ref={rootRef} className={styles.container}>
-      <div className={styles.topBlur} />
-      <div className={styles.bottomBlur} />
+      <p className={styles.status} data-reveal>
+        <span className={styles.statusDot} />
+        Available for new opportunities
+      </p>
 
-      <div className={styles.content}>
-        <span data-reveal="badge" className={styles.badge}>
-          <span className={styles.badgeDot} />
-          Available for new opportunities
-        </span>
-
-        <h1 className={styles.title}>
-          <span className={styles.lineClip}>
-            <span data-reveal="line" className={styles.line}>
-              Hi, I&apos;m Koushik
+      <div className={photo ? styles.headRow : undefined}>
+        <h1 className={styles.title} data-lines>
+          {TITLE_LINES.map((line) => (
+            <span className={styles.mask} key={line}>
+              <span className={styles.line} data-line>
+                {line}
+              </span>
             </span>
-          </span>
-          <span className={styles.lineClip}>
-            <span data-reveal="line" className={`${styles.line} ${styles.titleAccent}`}>
-              Full Stack Developer
-            </span>
-          </span>
+          ))}
         </h1>
 
-        <p data-reveal="desc" className={styles.description}>
-          I build fast, reliable web apps with React, Node, Express and MongoDB.
-          Currently sharpening backend systems and API design in production.
-          Reach out if you&apos;d like to work together!
-        </p>
-
-        <div data-reveal="actions" className={styles.actions}>
-          <span className={styles.actionItem}>
-            <a href="mailto:iamkoushik1999@gmail.com" className={styles.contactBtn}>
-              Contact Me
-            </a>
-          </span>
-          <span className={styles.actionItem}>
-            <a href="#projects" className={styles.secondaryBtn}>
-              View Work
-            </a>
-          </span>
-        </div>
-      </div>
-
-      <div className={styles.stage}>
-        <div ref={sceneRef} className={styles.scene}>
-          <div className={styles.frame} />
-          <div className={styles.imageGlow} />
-          <div className={styles.imageWrap}>
+        {photo && (
+          <div className={styles.photo} data-reveal>
             <Image
-              src={getImageUrl("hero/heroImage.png")}
-              alt="Illustration of Koushik working on a laptop"
-              className={styles.heroImg}
+              src={photo}
+              alt="Koushik Dutta looking out over tea-covered hills"
               fill
-              sizes="(max-width: 480px) 82vw, (max-width: 830px) 68vw, 46vw"
+              sizes="(max-width: 960px) 70vw, 26vw"
               priority
             />
           </div>
-          <div className={styles.statChip}>
-            <span className={styles.statDot} />
-            backend-first · production-ready
-          </div>
-        </div>
+        )}
       </div>
 
-      <a href="#about" className={styles.scrollCue} aria-label="Scroll to About section">
-        <span />
-      </a>
+      <div className={styles.row}>
+        <div className={styles.intro} data-reveal>
+          <p>
+            I&apos;m Koushik, a Full Stack Developer. I build fast, reliable
+            web apps with React, Node, Express and MongoDB, and I&apos;m
+            currently sharpening backend systems and API design in production.
+          </p>
+          <div className={styles.actions}>
+            <a href="mailto:iamkoushik1999@gmail.com" className={styles.primary}>
+              <RollText>Get in touch</RollText>
+            </a>
+            <a href="#projects" className={styles.secondary}>
+              <RollText>View work</RollText>
+            </a>
+            <a href="/Koushik-Dutta-CV.pdf" download className={styles.secondary}>
+              <RollText>Download CV ↓</RollText>
+            </a>
+          </div>
+        </div>
+
+        <a href="#projects" className={styles.thumb} data-reveal>
+          <span className={styles.thumbImage}>
+            <Image
+              src={getImageUrl(featured.imageSrc)}
+              alt={`Preview of ${featured.title}`}
+              fill
+              sizes="(max-width: 960px) 90vw, 30vw"
+              priority
+            />
+          </span>
+          <span className={styles.thumbLabel}>
+            See selected work <span aria-hidden="true">↓</span>
+          </span>
+        </a>
+      </div>
+
+      <dl className={styles.meta} data-reveal>
+        <div>
+          <dt>Role</dt>
+          <dd>
+            {current.role}, {current.organisation}
+          </dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>{skills.map((skill) => skill.title).join(", ")}</dd>
+        </div>
+        <div>
+          <dt>Since</dt>
+          <dd>{current.startDate}</dd>
+        </div>
+      </dl>
     </section>
   );
 };

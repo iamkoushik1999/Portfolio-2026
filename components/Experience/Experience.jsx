@@ -1,119 +1,91 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 
 import styles from "./Experience.module.css";
 import skills from "../../data/skills.json";
 import history from "../../data/history.json";
 import { getImageUrl } from "../../lib/utils";
-import { getGsap, prefersReducedMotion } from "../../lib/gsap";
+import { useReveal } from "../../hooks/useReveal";
 
 export const Experience = () => {
   const rootRef = useRef(null);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root || prefersReducedMotion()) return;
-
-    const { gsap } = getGsap();
-    const ctx = gsap.context(() => {
-      gsap.from("[data-reveal]", {
-        opacity: 0,
-        y: 32,
-        duration: 0.7,
-        ease: "power3.out",
-        stagger: 0.1,
-        scrollTrigger: { trigger: root, start: "top 78%" },
-      });
-
-      gsap.utils.toArray("[data-timeline-line]").forEach((line) => {
-        gsap.fromTo(
-          line,
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: "none",
-            transformOrigin: "top",
-            scrollTrigger: {
-              trigger: line,
-              start: "top 85%",
-              end: "bottom 60%",
-              scrub: true,
-            },
-          }
-        );
-      });
-    }, root);
-
-    return () => ctx.revert();
-  }, []);
+  useReveal(rootRef);
 
   return (
     <section ref={rootRef} className={styles.container} id="experience">
-      <p className={styles.eyebrow} data-reveal>
-        <span className={styles.eyebrowIndex}>02</span> Experience
+      <p className={styles.label} data-reveal>
+        <span>(03)</span> Experience
       </p>
-      <h2 className={styles.title} data-reveal>
-        Skills &amp; Work History
+
+      <h2 className={styles.title} data-lines>
+        <span className={styles.mask}>
+          <span className={styles.line} data-line>
+            Skills &amp;
+          </span>
+        </span>
+        <span className={styles.mask}>
+          <span className={styles.line} data-line>
+            work history
+          </span>
+        </span>
       </h2>
 
-      <div className={styles.marqueeWrap} data-reveal>
-        <div className={styles.marqueeRow}>
-          {[...skills, ...skills].map((skill, id) => (
-            <div className={styles.skill} key={id}>
+      <div className={styles.block}>
+        <p className={styles.blockLabel} data-reveal>
+          Toolbox
+        </p>
+        <ul className={styles.skills}>
+          {skills.map((skill, id) => (
+            <li className={styles.skill} key={skill.title} data-reveal>
+              <span className={styles.skillIndex}>
+                {String(id + 1).padStart(2, "0")}
+              </span>
+              <span className={styles.skillTitle}>{skill.title}</span>
               <Image
-                className={styles.skillImageContainer}
+                className={styles.skillIcon}
                 src={getImageUrl(skill.imageSrc)}
-                alt={skill.title}
-                width={36}
-                height={36}
+                alt=""
+                width={44}
+                height={44}
               />
-              <p>{skill.title}</p>
-            </div>
+            </li>
           ))}
-        </div>
-        <div className={`${styles.marqueeRow} ${styles.marqueeReverse}`}>
-          {[...skills, ...skills].reverse().map((skill, id) => (
-            <div className={styles.skill} key={id}>
-              <Image
-                className={styles.skillImageContainer}
-                src={getImageUrl(skill.imageSrc)}
-                alt={skill.title}
-                width={36}
-                height={36}
-              />
-              <p>{skill.title}</p>
-            </div>
-          ))}
-        </div>
+        </ul>
       </div>
 
-      <ul className={styles.history}>
-        {history.map((historyItem, id) => (
-          <li className={styles.historyItem} key={id} data-reveal>
-            <div className={styles.timelineRail}>
-              <span className={styles.timelineDot} />
-              <span className={styles.timelineLine} data-timeline-line />
-            </div>
-            <div className={styles.historyItemDetails}>
-              <Image
-                src={getImageUrl(historyItem.imageSrc)}
-                alt={`${historyItem.organisation} Logo`}
-                width={44}
-                height={32}
-              />
-              <h3>{`${historyItem.role}, ${historyItem.organisation}`}</h3>
-              <p className={styles.dateRange}>{`${historyItem.startDate} — ${historyItem.endDate}`}</p>
-              <ul>
-                {historyItem.experiences.map((experience, expId) => (
-                  <li key={expId}>{experience}</li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <div className={styles.block}>
+        <p className={styles.blockLabel} data-reveal>
+          Roles
+        </p>
+        <ul className={styles.history}>
+          {history.map((item) => (
+            <li className={styles.role} key={`${item.organisation}-${item.startDate}`} data-reveal>
+              <div className={styles.roleMeta}>
+                <Image
+                  src={getImageUrl(item.imageSrc)}
+                  alt={`${item.organisation} logo`}
+                  width={48}
+                  height={36}
+                />
+                <p>
+                  {item.startDate} — {item.endDate}
+                </p>
+              </div>
+              <div className={styles.roleBody}>
+                <h3>{item.role}</h3>
+                <p className={styles.org}>{item.organisation}</p>
+                <ul>
+                  {item.experiences.map((experience) => (
+                    <li key={experience}>{experience}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 };

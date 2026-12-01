@@ -1,0 +1,42 @@
+.roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.top,
+.bottom {
+  display: block;
+  white-space: nowrap;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.bottom {
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+
+:global(a:hover) .top,
+:global(button:hover) .top,
+:global(a:focus-visible) .top,
+:global(button:focus-visible) .top {
+  transform: translateY(-100%);
+}
+
+:global(a:hover) .bottom,
+:global(button:hover) .bottom,
+:global(a:focus-visible) .bottom,
+:global(button:focus-visible) .bottom {
+  transform: translateY(-100%);
+}
+
+@media (hover: none) {
+  :global(a:hover) .top,
+  :global(button:hover) .top,
+  :global(a:hover) .bottom,
+  :global(button:hover) .bottom {
+    transform: none;
+  }
+}

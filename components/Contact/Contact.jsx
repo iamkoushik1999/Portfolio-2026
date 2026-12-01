@@ -1,93 +1,134 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import Image from "next/image";
+import { useRef } from "react";
 
 import styles from "./Contact.module.css";
 import contacts from "../../data/contacts.json";
-import { getImageUrl } from "../../lib/utils";
 import { CurrentYear } from "../CurrentYear";
 import { Magnetic } from "../Magnetic/Magnetic";
-import { getGsap, prefersReducedMotion } from "../../lib/gsap";
+import { RollText } from "../RollText/RollText";
+import { useReveal } from "../../hooks/useReveal";
+
+const CYCLE_WORDS = ["reliable.", "scalable.", "useful.", "fast."];
+
+const setup = (gsap, ScrollTrigger, root) => {
+  const inner = root.querySelector("[data-cycle-inner]");
+  if (inner) {
+    const steps = CYCLE_WORDS.length;
+    const tl = gsap.timeline({ repeat: -1 });
+    for (let i = 1; i <= steps; i += 1) {
+      tl.to(
+        inner,
+        { yPercent: -(100 / (steps + 1)) * i, duration: 1, ease: "expo.inOut" },
+        "+=1.5"
+      );
+    }
+    tl.set(inner, { yPercent: 0 });
+  }
+
+  gsap.fromTo(
+    root,
+    { borderTopLeftRadius: 0, borderTopRightRadius: 0 },
+    {
+      borderTopLeftRadius: 44,
+      borderTopRightRadius: 44,
+      ease: "none",
+      scrollTrigger: {
+        trigger: root,
+        start: "top bottom",
+        end: "top 35%",
+        scrub: true,
+      },
+    }
+  );
+};
 
 export const Contact = () => {
   const rootRef = useRef(null);
+  useReveal(rootRef, setup);
 
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root || prefersReducedMotion()) return;
-
-    const { gsap } = getGsap();
-    const ctx = gsap.context(() => {
-      gsap.from("[data-reveal]", {
-        opacity: 0,
-        y: 32,
-        duration: 0.8,
-        ease: "power3.out",
-        stagger: 0.1,
-        scrollTrigger: { trigger: root, start: "top 80%" },
-      });
-    }, root);
-
-    return () => ctx.revert();
-  }, []);
-
-  const emailContact = contacts.find((contact) => contact.title === "Email");
+  const email = contacts.find((contact) => contact.title === "Email");
+  const cycle = [...CYCLE_WORDS, CYCLE_WORDS[0]];
 
   return (
     <footer ref={rootRef} id="contact" className={styles.container}>
-      <div className={styles.inner}>
-        <p className={styles.eyebrow} data-reveal>
-          <span className={styles.eyebrowIndex}>05</span> Get in touch
-        </p>
+      <p className={styles.label} data-reveal>
+        <span>(06)</span> Get in touch
+      </p>
 
-        <h2 className={styles.headline} data-reveal>
-          Let&apos;s build
-          <br />
-          something <em>great</em>.
-        </h2>
+      <h2 className={styles.headline} data-lines>
+        <span className={styles.mask}>
+          <span className={styles.line} data-line>
+            Let&apos;s build
+          </span>
+        </span>
+        <span className={styles.mask}>
+          <span className={styles.line} data-line>
+            something
+          </span>
+        </span>
+        <span className={styles.mask}>
+          <span className={styles.line} data-line>
+            <span className={styles.cycle}>
+              <span className={styles.cycleInner} data-cycle-inner>
+                {cycle.map((word, index) => (
+                  <span key={index} aria-hidden={index !== 0}>
+                    {word}
+                  </span>
+                ))}
+              </span>
+            </span>
+          </span>
+        </span>
+      </h2>
 
-        {emailContact && (
-          <div className={styles.ctaRow} data-reveal>
-            <Magnetic strength={0.25}>
-              <a href={emailContact.link} className={styles.ctaBtn}>
-                Say Hello ↗
+      <div className={styles.row}>
+        <div className={styles.cta} data-reveal>
+          <p>
+            Have a project in mind or just want to say hi? My inbox is always
+            open.
+          </p>
+          {email && (
+            <Magnetic strength={0.2}>
+              <a href={email.link} className={styles.button}>
+                <RollText>Get in touch ↗</RollText>
               </a>
             </Magnetic>
-            <p className={styles.subtitle}>
-              Have a project in mind or just want to say hi? My inbox is
-              always open.
-            </p>
-          </div>
-        )}
+          )}
+        </div>
 
         <ul className={styles.links} data-reveal>
-          {contacts.map((contact, id) => (
-            <li key={id}>
-              <Magnetic strength={0.2} block>
-                <a
-                  href={contact.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={styles.linkCard}
-                >
-                  <Image
-                    src={getImageUrl(contact.imageSrc)}
-                    alt=""
-                    className={styles.linkIcon}
-                    width={40}
-                    height={40}
-                  />
-                  <span>{contact.title}</span>
-                </a>
-              </Magnetic>
+          {contacts.map((contact) => (
+            <li key={contact.title}>
+              <a
+                href={contact.link}
+                target={contact.link.startsWith("http") ? "_blank" : undefined}
+                rel="noreferrer"
+                download={contact.link.endsWith(".pdf") ? "" : undefined}
+              >
+                <RollText>{contact.title}</RollText>
+                <span aria-hidden="true">↗</span>
+              </a>
             </li>
           ))}
         </ul>
       </div>
-      <p className={styles.copyright}>
-        © <CurrentYear /> Koushik Dutta. Built with Next.js.
-      </p>
+
+      <div className={styles.bottom}>
+        <p>
+          © <CurrentYear /> Koushik Dutta. Built with Next.js.
+        </p>
+        <a
+          href="#top"
+          className={styles.top}
+          onClick={(event) => {
+            event.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        >
+          <RollText>Back to top ↑</RollText>
+        </a>
+      </div>
     </footer>
   );
 };

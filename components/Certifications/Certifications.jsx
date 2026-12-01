@@ -1,54 +1,45 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 
 import styles from "./Certifications.module.css";
 import certifications from "../../data/certifications.json";
-import { getGsap, prefersReducedMotion } from "../../lib/gsap";
+import { useReveal } from "../../hooks/useReveal";
 
 export const Certifications = () => {
   const rootRef = useRef(null);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root || prefersReducedMotion()) return;
-
-    const { gsap } = getGsap();
-    const ctx = gsap.context(() => {
-      gsap.from("[data-reveal]", {
-        opacity: 0,
-        y: 28,
-        duration: 0.7,
-        ease: "power3.out",
-        stagger: 0.1,
-        scrollTrigger: { trigger: root, start: "top 80%" },
-      });
-    }, root);
-
-    return () => ctx.revert();
-  }, []);
+  useReveal(rootRef);
 
   return (
     <section ref={rootRef} className={styles.container} id="certifications">
-      <p className={styles.eyebrow} data-reveal>
-        <span className={styles.eyebrowIndex}>03</span> Credentials
+      <p className={styles.label} data-reveal>
+        <span>(04)</span> Credentials
       </p>
-      <h2 className={styles.title} data-reveal>
-        Certifications
+
+      <h2 className={styles.title} data-lines>
+        <span className={styles.mask}>
+          <span className={styles.line} data-line>
+            Certifications
+          </span>
+        </span>
       </h2>
 
-      <ul className={styles.certifications}>
+      <ul className={styles.list}>
         {certifications.map((certification, id) => (
-          <li className={styles.ticket} key={id} data-reveal>
-            <div className={styles.ticketMain}>
-              <h3>{certification.title}</h3>
-              <p>{certification.issuer}</p>
-            </div>
-            <div className={styles.perforation} aria-hidden="true" />
-            <a href={certification.link} className={styles.link} target="_blank" rel="noreferrer">
-              View
-              <br />
-              Certificate
+          <li key={certification.title} data-reveal>
+            <a
+              href={certification.link}
+              className={styles.row}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className={styles.index}>{String(id + 1).padStart(2, "0")}</span>
+              <span className={styles.name}>{certification.title}</span>
+              <span className={styles.issuer}>{certification.issuer}</span>
+              <span className={styles.arrow} aria-hidden="true">
+                ↗
+              </span>
+              <span className={styles.srOnly}>View certificate</span>
             </a>
           </li>
         ))}

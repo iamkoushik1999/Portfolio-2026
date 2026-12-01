@@ -1,0 +1,127 @@
+@import "../../styles/vars.css";
+
+.container {
+  padding: var(--space-section) var(--space-gutter) 0;
+}
+
+.label {
+  display: flex;
+  gap: 10px;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-bottom: clamp(16px, 2vw, 28px);
+}
+
+.label span {
+  color: var(--color-text);
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.title {
+  font-size: var(--fs-title);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  overflow-wrap: break-word;
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.line {
+  display: block;
+}
+
+.all {
+  flex-shrink: 0;
+  padding: 12px 22px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: border-color 0.3s ease;
+  margin-bottom: 0.6em;
+}
+
+.all:hover {
+  border-color: var(--color-text);
+}
+
+.list {
+  list-style: none;
+  margin-top: clamp(40px, 6vw, 96px);
+  border-bottom: 1px solid var(--line);
+}
+
+.list li {
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 110px 160px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+  padding: clamp(18px, 2vw, 28px) 0;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: background-color 0.5s var(--ease-standard), padding 0.6s var(--ease-standard),
+    color 0.3s ease;
+}
+
+.row:hover {
+  background: var(--tint-sky);
+  color: #0b0b0b;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.date,
+.tag,
+.read {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.row:hover .date,
+.row:hover .tag,
+.row:hover .read {
+  color: #0b0b0b;
+}
+
+.name {
+  font-size: clamp(1.3rem, 0.8rem + 1.8vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.032em;
+}
+
+@media screen and (max-width: 860px) {
+  .row {
+    grid-template-columns: 1fr auto;
+    row-gap: 6px;
+  }
+
+  .name {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .tag {
+    display: none;
+  }
+}

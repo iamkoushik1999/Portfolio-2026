@@ -4,12 +4,15 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: "Outfit", "Arial", "Helvetica", "sans-serif";
+  font-family: var(--font-sans);
 }
 
 html {
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   /* Kept only on the root element: the root is exempted from the rule that
      non-visible overflow creates a new sticky containing block, so this is
      the one place overflow-x can be clipped without breaking `position: sticky`
@@ -21,23 +24,12 @@ html,
 body {
   width: 100%;
   background-color: var(--color-bg);
+  color: var(--color-text);
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 body {
   min-height: 100vh;
-  position: relative;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
 
 img {
@@ -46,12 +38,13 @@ img {
 }
 
 a {
+  color: inherit;
   -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--tint-lilac);
+  color: #0b0b0b;
 }
 
 :focus-visible {
@@ -60,7 +53,6 @@ a {
   border-radius: 4px;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }

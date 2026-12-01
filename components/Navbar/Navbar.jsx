@@ -1,48 +1,37 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import styles from './Navbar.module.css';
 import { ThemeToggle } from '../ThemeToggle/ThemeToggle';
-import { Magnetic } from '../Magnetic/Magnetic';
+import { RollText } from '../RollText/RollText';
 
 const NAV_LINKS = [
-  {
-    label: 'About',
-    href: '/#about',
-  },
-  {
-    label: 'Experience',
-    href: '/#experience',
-  },
-  {
-    label: 'Certifications',
-    href: '/#certifications',
-  },
-  {
-    label: 'Projects',
-    href: '/#projects',
-  },
-  {
-    label: 'Blogs',
-    href: '/blogs',
-  },
-  {
-    label: 'Contact',
-    href: '/#contact',
-  },
+  { label: 'About', href: '/#about' },
+  { label: 'Work', href: '/#projects' },
+  { label: 'Experience', href: '/#experience' },
+  { label: 'Certifications', href: '/#certifications' },
+  { label: 'Blogs', href: '/blogs' },
 ];
 
 export const Navbar = () => {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [activeHash, setActiveHash] = useState('');
+  const lastY = useRef(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 12);
+      if (y > 240 && y > lastY.current + 4) setHidden(true);
+      else if (y < lastY.current - 4 || y <= 240) setHidden(false);
+      lastY.current = y;
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -83,6 +72,7 @@ export const Navbar = () => {
   }, [menuOpen]);
 
   const handleLogoClick = (event) => {
+    setMenuOpen(false);
     if (pathname !== '/') return;
 
     const isPlainLeftClick =
@@ -96,47 +86,50 @@ export const Navbar = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const classes = [
+    styles.navbar,
+    scrolled ? styles.scrolled : '',
+    hidden && !menuOpen ? styles.hidden : '',
+    menuOpen ? styles.open : '',
+  ].join(' ');
+
   return (
-    <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
-      <Link className={styles.title} href='/' onClick={handleLogoClick}>
-        Koushik<span className={styles.titleDot}>.</span>dev
+    <nav className={classes} aria-label='Primary'>
+      <Link className={styles.logo} href='/' onClick={handleLogoClick}>
+        Koushik Dutta
       </Link>
 
-      <div className={styles.navRight}>
-        <ThemeToggle />
+      <ul className={`${styles.links} ${menuOpen ? styles.linksOpen : ''}`}>
+        {NAV_LINKS.map(({ label, href }, index) => {
+          const isActive =
+            pathname === '/' && href.startsWith('/#') && href.slice(1) === activeHash;
+          return (
+            <li key={href} className={isActive ? styles.active : ''}>
+              <Link href={href} onClick={() => setMenuOpen(false)}>
+                <span className={styles.num}>0{index + 1}</span>
+                <RollText>{label}</RollText>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
 
+      <div className={styles.right}>
+        <ThemeToggle />
+        <Link
+          className={styles.cta}
+          href='/#contact'
+          onClick={() => setMenuOpen(false)}>
+          <RollText>Let&apos;s talk</RollText>
+        </Link>
         <button
           type='button'
-          className={`${styles.menuBtn} ${menuOpen ? styles.menuBtnOpen : ''}`}
+          className={styles.menuBtn}
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}>
-          <span />
-          <span />
-          <span />
+          {menuOpen ? 'Close' : 'Menu'}
         </button>
-
-        <ul
-          className={`${styles.menuItems} ${menuOpen ? styles.menuOpen : ''}`}>
-          {NAV_LINKS.map(({ label, href }) => {
-            const isActive =
-              pathname === '/' && href.startsWith('/#') && href.slice(1) === activeHash;
-            return (
-              <li key={href} className={isActive ? styles.active : ''}>
-                <Link href={href} onClick={() => setMenuOpen(false)}>
-                  {label}
-                </Link>
-              </li>
-            );
-          })}
-          <li className={styles.menuCta}>
-            <Magnetic strength={0.3}>
-              <Link href='/#contact' onClick={() => setMenuOpen(false)}>
-                Let&apos;s talk
-              </Link>
-            </Magnetic>
-          </li>
-        </ul>
       </div>
     </nav>
   );

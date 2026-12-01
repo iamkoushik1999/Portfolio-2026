@@ -1,15 +1,11 @@
 import Script from "next/script";
 
-import "@fontsource/roboto";
-import "@fontsource/outfit";
-import "@fontsource/fraunces/600.css";
-import "@fontsource/fraunces/600-italic.css";
-import "@fontsource/fraunces/700.css";
-import "@fontsource/fraunces/900.css";
+import "@fontsource/inter-tight/400.css";
+import "@fontsource/inter-tight/500.css";
+import "@fontsource/inter-tight/600.css";
 import "./globals.css";
 
 import { AosInit } from "../components/AosInit";
-import { ScrollProgress } from "../components/ScrollProgress/ScrollProgress";
 import { SmoothScroll } from "../components/SmoothScroll/SmoothScroll";
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, SITE_KEYWORDS } from "../lib/site";
 
@@ -80,7 +76,6 @@ export default function RootLayout({ children }) {
         <Script id="theme-init" strategy="beforeInteractive">
           {THEME_INIT_SCRIPT}
         </Script>
-        <ScrollProgress />
         <SmoothScroll>{children}</SmoothScroll>
         <AosInit />
       </body>

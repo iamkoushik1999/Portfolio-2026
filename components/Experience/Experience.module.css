@@ -1,195 +1,169 @@
 @import "../../styles/vars.css";
 
 .container {
-  position: relative;
-  color: var(--color-text);
-  margin-top: var(--space-section);
-  margin-left: var(--space-gutter);
-  margin-right: var(--space-gutter);
+  padding: var(--space-section) var(--space-gutter) 0;
 }
 
-.eyebrow {
+.label {
   display: flex;
-  align-items: center;
   gap: 10px;
-  color: var(--color-accent);
   font-size: var(--fs-sm);
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-bottom: clamp(16px, 2vw, 28px);
 }
 
-.eyebrowIndex {
-  font-family: var(--font-display);
-  font-weight: 700;
-  color: var(--color-spot);
-  letter-spacing: 0;
+.label span {
+  color: var(--color-text);
 }
 
 .title {
-  color: var(--color-text);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--fs-2xl);
-  letter-spacing: -0.01em;
+  font-size: var(--fs-title);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
   overflow-wrap: break-word;
 }
 
-.marqueeWrap {
-  position: relative;
-  width: 100vw;
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 44px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.mask {
+  display: block;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent,
-    black 6%,
-    black 94%,
-    transparent
-  );
-  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
 }
 
-.marqueeRow {
-  display: flex;
-  gap: 16px;
-  width: max-content;
-  animation: marquee 32s linear infinite;
+.line {
+  display: block;
 }
 
-.marqueeReverse {
-  animation-direction: reverse;
-  animation-duration: 38s;
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 24px;
+  margin-top: clamp(48px, 7vw, 120px);
 }
 
-.marqueeWrap:hover .marqueeRow {
-  animation-play-state: paused;
+.blockLabel {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  padding-top: 12px;
 }
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+.skills {
+  list-style: none;
+  border-bottom: 1px solid var(--line);
 }
 
 .skill {
-  flex-shrink: 0;
-  display: flex;
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
   align-items: center;
   gap: 12px;
-  padding: 14px 22px;
-  background: var(--surface-card);
-  border: 1px solid var(--surface-glass-border);
-  border-radius: 100px;
-  transition: border-color 0.3s ease, transform 0.3s var(--ease-standard);
+  padding: clamp(10px, 1.2vw, 18px) 0;
+  border-top: 1px solid var(--line);
+  transition: background-color 0.5s var(--ease-standard), padding 0.6s var(--ease-standard),
+    color 0.3s ease;
 }
 
 .skill:hover {
-  border-color: var(--color-accent);
-  transform: translateY(-3px);
+  background: var(--tint-lilac);
+  color: #0b0b0b;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
-.skillImageContainer {
-  flex-shrink: 0;
-}
-
-.skill p {
+.skillIndex {
   font-size: var(--fs-sm);
-  font-family: var(--font-roboto);
-  font-weight: 500;
   color: var(--color-text-muted);
-  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.skill:hover .skillIndex {
+  color: #0b0b0b;
+}
+
+.skillTitle {
+  font-size: clamp(2rem, 0.8rem + 4.2vw, 4.6rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.042em;
+}
+
+.skillIcon {
+  width: clamp(32px, 3.2vw, 48px);
+  height: auto;
+  transition: transform 0.7s var(--ease-standard);
+}
+
+.skill:hover .skillIcon {
+  transform: rotate(-8deg) scale(1.12);
 }
 
 .history {
+  list-style: none;
+}
+
+.role {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 24px;
+  padding: 24px 0 40px;
+  border-top: 1px solid var(--line);
+}
+
+.roleMeta {
   display: flex;
   flex-direction: column;
-  list-style: none;
-  margin-top: 16px;
+  gap: 14px;
 }
 
-.historyItem {
-  display: flex;
-  gap: 28px;
-  padding-bottom: 40px;
+.roleMeta img {
+  height: auto;
 }
 
-.timelineRail {
-  position: relative;
-  width: 2px;
-  flex-shrink: 0;
-  background: var(--surface-glass-border);
-}
-
-.timelineLine {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  background: var(--gradient-accent);
-  transform: scaleY(0);
-  transform-origin: top;
-}
-
-.timelineDot {
-  position: absolute;
-  top: 2px;
-  left: 50%;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  transform: translateX(-50%);
-  background: var(--gradient-accent);
-  box-shadow: 0 0 0 5px var(--surface-glass);
-  z-index: 1;
-}
-
-.historyItemDetails {
-  font-family: var(--font-roboto);
-  padding-top: 2px;
-}
-
-.historyItemDetails img {
-  margin-bottom: 14px;
-}
-
-.historyItemDetails h3 {
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  font-weight: 600;
-}
-
-.dateRange {
+.roleMeta p {
   font-size: var(--fs-sm);
-  font-weight: 500;
-  color: var(--color-accent);
-  margin-top: 4px;
-  letter-spacing: 0.3px;
+  color: var(--color-text-muted);
 }
 
-.historyItemDetails ul {
-  margin-top: 18px;
-  list-style-position: outside;
+.roleBody h3 {
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.org {
+  margin-top: 6px;
   font-size: var(--fs-base);
   color: var(--color-text-muted);
-  list-style-type: disc;
-  margin-left: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  line-height: 1.5;
+}
+
+.roleBody ul {
+  list-style: none;
+  margin-top: 24px;
+}
+
+.roleBody ul li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-base);
+  line-height: 1.45;
+}
+
+@media screen and (max-width: 960px) {
+  .block {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .role {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media screen and (max-width: 480px) {
-  .historyItem {
-    gap: 18px;
+  .skill {
+    grid-template-columns: 36px 1fr auto;
   }
 }
