@@ -56,21 +56,5 @@
     ],
     "demo": "https://school-result-system.onrender.com",
     "source": "https://github.com/iamkoushik1999/School-Result-System"
-  },
-  {
-    "title": "MERN Blog",
-    "imageSrc": "projects/project.png",
-    "description": "A blogging platform with admin and user roles and a dashboard. Google sign-in through Firebase OAuth, Redux Toolkit for state and a Tailwind interface on a Node, Express and MongoDB API.",
-    "skills": [
-      "React",
-      "Node",
-      "Express",
-      "MongoDB",
-      "Google OAuth",
-      "Render"
-    ],
-    "demo": "https://iamkoushik1999-mern-blog.onrender.com",
-    "source": "https://github.com/iamkoushik1999/MERN-Blog",
-    "demoStatus": "offline"
   }
 ]
