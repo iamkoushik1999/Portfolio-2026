@@ -48,11 +48,6 @@ export default function OpengraphImage() {
             padding: "64px 0 64px 72px",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 28, fontWeight: 500, color: "#5d5d57" }}>
-            <div style={{ display: "flex", width: 14, height: 14, borderRadius: 14, background: "#2fd16b" }} />
-            Available for new opportunities
-          </div>
-
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", fontSize: 112, fontWeight: 500, lineHeight: 0.96, letterSpacing: "-0.045em" }}>
               Koushik
