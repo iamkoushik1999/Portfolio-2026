@@ -1,5 +1,19 @@
 [
   {
+    "title": "Blaugrana",
+    "imageSrc": "projects/fc-barcelona.png",
+    "description": "An unofficial fan site for FC Barcelona's first team, with live fixtures, results and the LaLiga table, plus the squad, transfers, season-by-season history and news. It uses ISR and cached API calls to stay inside the free API rate limits, polls for live scores during matches and generates share images for results.",
+    "skills": [
+      "Next.js",
+      "React",
+      "Tailwind",
+      "Motion",
+      "Vercel"
+    ],
+    "demo": "https://fc-barcelona-gray.vercel.app",
+    "source": "https://github.com/iamkoushik1999/FC-Barcelona"
+  },
+  {
     "title": "QR Menu",
     "imageSrc": "projects/qr-menu.png",
     "description": "QR-code menus for restaurants. Owners sign up, manage categories and menu items, and share a public menu link behind their QR code. JWT access and refresh tokens, rate-limited auth routes and Cloudinary image uploads.",
