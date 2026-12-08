@@ -5,35 +5,6 @@
   padding: clamp(40px, 7vw, 120px) var(--space-gutter) 0;
 }
 
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  color: var(--color-text-muted);
-  margin-bottom: clamp(20px, 3vw, 40px);
-}
-
-.statusDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #2fd16b;
-  box-shadow: 0 0 0 4px rgba(47, 209, 107, 0.2);
-  animation: pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 4px rgba(47, 209, 107, 0.2);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgba(47, 209, 107, 0.06);
-  }
-}
-
 .headRow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

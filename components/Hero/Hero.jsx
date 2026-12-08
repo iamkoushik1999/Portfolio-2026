@@ -21,11 +21,6 @@ export const Hero = ({ photo = null }) => {
 
   return (
     <section ref={rootRef} className={styles.container}>
-      <p className={styles.status} data-reveal>
-        <span className={styles.statusDot} />
-        Available for new opportunities
-      </p>
-
       <div className={photo ? styles.headRow : undefined}>
         <h1 className={styles.title} data-lines>
           {TITLE_LINES.map((line) => (
